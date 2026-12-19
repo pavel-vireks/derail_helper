@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derail Valley — помощник машиниста</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <button data-tab="route">Маршрут</button>
+    <button data-tab="book">Станции</button>
+    <button data-tab="loco">Локомотивы</button>
+  </nav>
+  <div class="train">
+    <label>Вес состава, т <input id="mass" type="number" min="0" step="50"></label>
+    <label>Длина, м <input id="len" type="number" min="0" step="10"></label>
+    <label class="chk"><input id="wet" type="checkbox"> Дождь</label>
+  </div>
+</header>
+
+<main id="tab-route" class="tab">
+  <section class="mapwrap">
+    <canvas id="map"></canvas>
+    <div class="mapbtns"><button id="zin" title="Ближе">+</button><button id="zout" title="Дальше">−</button><button id="zfit" title="Показать всё">⤢</button></div>
+    <div id="hint" class="hint"></div>
+    <div id="profwrap" hidden><canvas id="prof"></canvas><div id="proftip" class="tip" hidden></div></div>
+    <div id="maptip" class="tip" hidden></div>
+  </section>
+  <aside class="panel">
+    <div class="ab">
+      <div class="end" data-end="A"><b>А</b><input id="inA" aria-label="Откуда" placeholder="Откуда: HB E-4-O или «Порт»" autocomplete="off" spellcheck="false"><button class="pick" data-pick="A">на карте</button></div>
+      <div class="end" data-end="B"><b>Б</b><input id="inB" aria-label="Куда" placeholder="Куда: станция или путь" autocomplete="off" spellcheck="false"><button class="pick" data-pick="B">на карте</button></div>
+      <ul id="sugg" hidden></ul>
+      <div class="opts">
+        <button id="swap">⇅ Поменять</button><button id="clear">Сбросить</button>
+        <label class="chk"><input id="norev" type="checkbox"> Без смены направления</label>
+        <label class="chk"><input id="easy" type="checkbox"> Меньше подъёмов</label>
+      </div>
+    </div>
+    <div id="summary"></div>
+    <div id="card" hidden>
+      <div class="cardhead"><div id="cardtxt"></div><div class="cardnav"><button id="prev" title="Назад (←)">←</button><button id="nextb" title="Пробел или →">Проехал →</button></div></div>
+      <canvas id="sw"></canvas>
+    </div>
+    <ol id="steps"></ol>
+  </aside>
+</main>
+
+<main id="tab-book" class="tab" hidden>
+  <div id="stlist"></div>
+  <section class="yard">
+    <div id="sthead"></div>
+    <div class="yardmap"><canvas id="yard"></canvas><div id="yardpick" hidden></div></div>
+    <div id="sttracks"></div>
+  </section>
+</main>
+
+<main id="tab-loco" class="tab" hidden><div id="locos"></div></main>
+
+<script src="data.js"></script>
+<script src="router.js"></script>
+<script src="locos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
